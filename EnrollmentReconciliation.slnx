@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EnrollmentReconciliation.Api/EnrollmentReconciliation.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EnrollmentReconciliation.Api.Tests/EnrollmentReconciliation.Api.Tests.csproj" />
+  </Folder>
+</Solution>
