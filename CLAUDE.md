@@ -41,6 +41,7 @@ dotnet run --project src/EnrollmentReconciliation.Api --launch-profile http   # 
 - The AppHost prints a dashboard link with a login token that changes on each run.
 - Tests use xUnit v3 on Microsoft.Testing.Platform (set in `global.json`).
 - No separate lint command is set up.
+- CI (`.github/workflows/ci.yml`) runs on pull requests and pushes to main. It builds with `-warnaserror`, so a warning fails it.
 - The AppHost has no automated test yet. This was agreed, to be revisited when it starts more than the API. Until then, check AppHost changes by running it.
 
 ## Architecture (decided, mostly not built)
