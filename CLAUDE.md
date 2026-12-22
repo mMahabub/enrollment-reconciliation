@@ -21,11 +21,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Finds mismatches between an agency's member list (CSV) and a carrier's 834 enrollment file, and tracks each one until it is resolved.
 
-The repository contains only design documents so far. There is no application code, so there are no build, lint or test commands. When the first projects are scaffolded, replace this paragraph with the real commands, including how to run a single test.
+Only the skeleton exists so far: an API with a `/health` endpoint, its test project, and an Aspire AppHost that starts the API. There are no features, database, queue, Worker or web app yet.
 
 `docs/01` to `docs/05` and `docs/decisions/` are the source of truth for the design. Read the relevant one before implementing something, and update it when a design changes.
 
-## Architecture (decided, not built)
+## Commands
+
+Run these from the repository root. They need the .NET 10 SDK, which `global.json` pins.
+
+```bash
+dotnet build
+dotnet test
+dotnet test --filter-method "*Health_returns_200*"   # one test
+dotnet test --filter-class "*HealthEndpointTests"    # one test class
+dotnet run --project src/EnrollmentReconciliation.AppHost   # everything, with the dashboard
+dotnet run --project src/EnrollmentReconciliation.Api --launch-profile http   # only the API, on http://localhost:5042
+```
+
+- The AppHost prints a dashboard link with a login token that changes on each run.
+- Tests use xUnit v3 on Microsoft.Testing.Platform (set in `global.json`).
+- No separate lint command is set up.
+- The AppHost has no automated test yet. This was agreed, to be revisited when it starts more than the API. Until then, check AppHost changes by running it.
+
+## Architecture (decided, mostly not built)
 
 - Web app: React, TypeScript. Contains no business rules.
 - API: ASP.NET Core
@@ -34,6 +52,7 @@ The repository contains only design documents so far. There is no application co
 - Database: PostgreSQL (mismatches and history)
 - File storage: Azure Blob Storage (raw uploads)
 - Cache: Redis (dashboard summary numbers only)
+- Local development: the Aspire AppHost starts the parts together (decision 004). Add .NET projects with `AddDotnetProject`; many online examples use the older `AddProject`.
 
 **The API never does slow work.** On upload it saves the file to blob storage, publishes a message and replies. The Worker parses files and runs comparisons. Peak load is about 5x the average because most agencies upload in the same morning hours; the queue absorbs that.
 
