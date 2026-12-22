@@ -7,7 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - This is a learning project. Explain what you are about to do and why
   before you write code, and wait for my approval.
 - Work in small steps. One small piece at a time, never a whole slice.
-- Never commit or push. I do that myself.
+- You may commit after each step that works and passes its tests. Use a
+  short, clear commit message. You do not need to show it to me first.
+- Never push. I push myself, once per slice.
 - Never work on the main branch. Each slice has its own branch.
 - Use only generated test data. Never real member information.
 - Business rules go in the domain layer, never in controllers.
