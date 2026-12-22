@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/EnrollmentReconciliation.Api/EnrollmentReconciliation.Api.csproj" />
+    <Project Path="src/EnrollmentReconciliation.AppHost/EnrollmentReconciliation.AppHost.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/EnrollmentReconciliation.Api.Tests/EnrollmentReconciliation.Api.Tests.csproj" />
